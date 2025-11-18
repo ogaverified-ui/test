@@ -1,0 +1,19 @@
+# Enable directory browsing temporarily for debugging
+Options +Indexes
+
+# Allow access to all files
+Require all granted
+
+# Allow PHP files to execute
+<Files "*.php">
+    Require all granted
+</Files>
+
+# Fix for Apache 2.4+ permission issues
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+# Security headers (add these later after it's working)
+# Header always set X-Content-Type-Options nosniff
+# Header always set X-Frame-Options DENY
